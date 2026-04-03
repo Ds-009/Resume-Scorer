@@ -1,0 +1,168 @@
+import React from "react";
+
+export const Hero = () => {
+  return (
+    <div className="flex flex-col items-center justify-center text-center bg-gradient-to-r from-indigo-900 via-indigo-600 to-indigo-700 min-h-screen py-20 px-4">
+      <h1 className="text-4xl font-bold text-indigo-100">WELCOME TO RESUME GENEIE ✨</h1>
+      <p className="mt-4 text-gray-100 max-w-2xl">
+        ResumeGeneie is an AI-powered tool that helps you optimize your resume for job applications. 
+        Upload your resume, add a job description, and get instant feedback!
+      </p>
+      <button className="mt-6 bg-indigo-600 text-white border border-white px-6 py-3 rounded-lg hover:shadow hover:bg-indigo-900">
+        Get Started For Free !
+      </button>
+    </div>
+  );
+};
+
+import React from "react";
+
+export const Hero = () => {
+  return (
+    <div className="flex flex-col items-center justify-center text-center bg-gradient-to-r from-indigo-900 via-indigo-600 to-indigo-700 min-h-screen w-full px-4 animate-fadeIn">
+      <h1 className="text-5xl md:text-6xl font-extrabold text-indigo-100 opacity-0 animate-slideUp">
+        WELCOME TO RESUME GENEIE ✨
+      </h1>
+      <p className="mt-4 text-lg md:text-xl text-gray-100 max-w-2xl opacity-0 animate-slideUp delay-200">
+        ResumeGeneie is an AI-powered tool that helps you optimize your resume for job applications. 
+        Upload your resume, add a job description, and get instant feedback!
+      </p>
+      <button className="mt-6 bg-indigo-600 text-white border border-white px-6 py-3 rounded-lg hover:scale-105 hover:shadow-lg hover:bg-indigo-900 transition-transform duration-300 opacity-0 animate-slideUp delay-400">
+        Get Started For Free!
+      </button>
+    </div>
+  );
+};
+
+<button className="mt-6 bg-indigo-600 text-white border border-white px-6 py-3 rounded-lg hover:scale-105 hover:shadow-lg hover:bg-indigo-900 transition-transform duration-300 opacity-0 animate-slideUp delay-400">
+          Get Started For Free!
+        </button>
+
+
+import React from "react";
+
+const features = [
+    { 
+      title: "Smart Resume Analysis", 
+      description: "Get instant feedback on keyword optimization and industry-specific improvements. Identify missing key terms that recruiters and AI screening tools look for." 
+    },
+    { 
+      title: "Detailed Insights", 
+      description: "Readability score, impact of achievements, and industry benchmark comparisons. Understand how your resume stacks up against top candidates in your field." 
+    },
+    { 
+      title: "Actionable Recommendations", 
+      description: "Word choice suggestions and formatting tips for stronger impact. AI-driven feedback ensures your resume is clear, concise, and compelling." 
+    },
+    { 
+      title: "ATS Optimization", 
+      description: "Ensures your resume is optimized for Applicant Tracking Systems. Avoid formatting errors and keyword gaps that could lower your chances of passing initial screenings." 
+    },
+    { 
+        title: "Skill Matching", 
+        description: "Matches your resume with job descriptions to highlight key skills. Receive tailored suggestions on which skills to emphasize based on job roles." 
+      },
+      { 
+        title: "Personalized Suggestions", 
+        description: "AI-powered tailored suggestions based on industry standards. Get customized feedback based on your experience level and career aspirations." 
+      },
+];
+  
+
+export const Features = () => {
+  return (
+    <section className="py-16 bg-white">
+      <div className="container mx-auto text-center">
+        <h2 className="text-3xl font-bold text-black mb-8">Key Features</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 px-6">
+          {features.map((feature, index) => (
+            <div key={index} className="bg-indigo-100 hover:scale-110 transform transition duration-300 hover:shadow2xl text-black p-6 rounded-lg shadow-md">
+              <h3 className="text-xl font-bold">{feature.title}</h3>
+              <p className="mt-2">{feature.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+import React, { useState } from "react";
+import { FiRefreshCcw } from "react-icons/fi";
+
+export const ResumeSection = () => {
+  const [resume, setResume] = useState(null);
+  const [jobDescription, setJobDescription] = useState("");
+
+  const handleUpload = (event) => setResume(event.target.files[0]);
+  const handleReset = () => {
+    setResume(null);
+    setJobDescription("");
+  };
+  const handleSubmit = () => {
+    if (resume) {
+      alert("Resume uploaded successfully!");
+    } else {
+      alert("Please upload a resume first.");
+    }
+  };
+
+  return (
+    <section className="w-full bg-gradient-to-r from-indigo-700 to-blue-600 py-16 px-4 flex justify-center">
+      <div className="max-w-6xl w-full flex flex-wrap gap-8 justify-center items-center">
+        
+        {/* Resume Upload Section */}
+        <div className="bg-gray-900 text-white p-6 rounded-lg shadow-lg w-full md:w-[400px] lg:w-[450px] transition-transform transform hover:scale-105">
+          <div className="flex justify-between items-center">
+            <h3 className="text-xl font-bold">Upload Your Resume</h3>
+            <button className="text-indigo-400 hover:text-indigo-300" onClick={handleReset} title="Reset">
+              <FiRefreshCcw size={20} />
+            </button>
+          </div>
+          <input 
+            type="file" 
+            onChange={handleUpload} 
+            className="mt-4 w-full p-2 bg-gray-800 border border-gray-700 rounded cursor-pointer"
+          />
+          <textarea
+            className="mt-4 w-full p-2 bg-gray-800 border border-gray-700 rounded"
+            rows="3"
+            placeholder="Paste Job Description (Optional)"
+            value={jobDescription}
+            onChange={(e) => setJobDescription(e.target.value)}
+          ></textarea>
+          <button 
+            onClick={handleSubmit} 
+            className="mt-4 bg-indigo-600 hover:bg-indigo-500 text-white w-full py-2 rounded transition"
+          >
+            Analyze Resume
+          </button>
+        </div>
+
+        {/* How It Works Section */}
+        <div className="bg-white text-gray-900 p-6 rounded-lg shadow-lg w-full md:w-[400px] lg:w-[450px] transition-transform transform hover:scale-105">
+          <h3 className="text-xl font-bold text-indigo-700">How It Works</h3>
+          <ol className="mt-3 list-decimal pl-5 text-gray-700 space-y-2">
+            <li><span className="font-semibold">Upload your resume</span> in PDF or DOCX format.</li>
+            <li><span className="font-semibold">Add a job description</span> (optional) for better recommendations.</li>
+            <li><span className="font-semibold">Get AI-powered feedback</span> on improvements and optimizations.</li>
+          </ol>
+        </div>
+        
+      </div>
+    </section>
+  );
+};
+
+import React from "react";
+
+export const Footer = () => {
+  return (
+    <footer className="bg-gray-900 text-white py-4 text-center mt-10">
+      <p>
+        <a href="#" className="text-indigo-400 hover:underline mx-2">Privacy Policy</a> | 
+        <a href="#" className="text-indigo-400 hover:underline mx-2">Terms of Service</a>
+      </p>
+    </footer>
+  );
+};
